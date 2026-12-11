@@ -1,0 +1,5 @@
+kepco_fuel,kepco_technology,capss_level3,capss_fuel,capss_fuel_detail,note
+coal,conventional_steam_turbine,"1,2,3종(보일러)",유연탄,*,Bituminous-coal boilers at power plants
+coal,integrated_gasification_combined_cycle,"1,2,3종(보일러)",유연탄,*,"Placeholder: CAPSS has no IGCC category, so Taean IGCC borrows the bituminous-coal boiler shares (K4)"
+oil,conventional_steam_turbine,"1,2,3종(보일러)",B-C유,*,Bunker C oil boilers at power plants (KEPCO's oil steam plant is Ulsan)
+biomass,conventional_steam_turbine,"1,2,3종(보일러)",고형연료,BIO-SRF,"BIO-SRF boilers at power plants, CAPSS's nearest category to Yeongdong's wood pellets"

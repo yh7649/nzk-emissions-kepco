@@ -1,0 +1,9 @@
+{
+  "snapshot": "source.2026-06-30",
+  "contents": "Verbatim official operator/history HTML and full OpenStreetMap way geometry JSON supporting plant_location_dates_official_evidence.csv",
+  "source_count": 36,
+  "file_count": 38,
+  "size_bytes": 3264896,
+  "manifest_sha256": "e66ea33662874206fbff7fe8c5a04089adcb638d808b92956134ff393b2d12a2",
+  "kept": "data/raw/kepco/plant_location_dates/ (source.2026-06-30), each file recorded by path and SHA-256 in kepco_raw_files.csv and mirrored on the public kepco-raw-v1 release; make inputs fetches them"
+}

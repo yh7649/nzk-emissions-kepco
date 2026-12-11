@@ -1,0 +1,36 @@
+fact_code,cleansys_facility_name,subsidiary_company,plant_name,comparison_unit,evidence,source_url,accessed_date
+110004,한국동서발전㈜신호남건설추진본부,Korea East-West Power,Honam,Honam,Same facility name as the East-West report's plant 한국동서발전㈜신호남건설추진본부 (clean/eastwest_power/cleaner.py); Yeosu address.,https://cleansys.or.kr/statAnnual.do,2026-12-03
+130158,한국동서발전㈜울산발전본부,Korea East-West Power,Ulsan,Ulsan,Same facility name as the East-West report's plant (clean/eastwest_power/cleaner.py).,https://cleansys.or.kr/statAnnual.do,2026-12-03
+150073,한국동서발전㈜일산발전본부,Korea East-West Power,Ilsan,Ilsan,Same facility name as the East-West report's plant (clean/eastwest_power/cleaner.py).,https://cleansys.or.kr/statAnnual.do,2026-12-03
+170048,한국동서발전㈜ 당진발전본부,Korea East-West Power,Dangjin,Dangjin,Same facility name as the East-West report's plant (clean/eastwest_power/cleaner.py).,https://cleansys.or.kr/statAnnual.do,2026-12-03
+170094,한국동서발전㈜ 동해발전본부,Korea East-West Power,Donghae,Donghae,Same facility name as the East-West report's coal plant; the panel's Donghae also holds the biomass plant (동해바이오발전본부).,https://cleansys.or.kr/statAnnual.do,2026-12-03
+114001,한국중부발전㈜제주발전본부,Korea Midland Power,Jeju,Jeju,Midland's 제주발전본부 (KOMIPO's plant page; kepco_plant_location_dates.csv); one facility for its steam and internal-combustion units and its combined-cycle block.,https://cleansys.or.kr/statAnnual.do,2026-12-03
+150024,한국중부발전㈜서울발전본부,Korea Midland Power,Seoul,Seoul,Midland's 서울발전본부 (KOMIPO's plant page; kepco_plant_location_dates.csv).,https://cleansys.or.kr/statAnnual.do,2026-12-03
+150047,한국중부발전㈜ 인천발전본부,Korea Midland Power,Incheon,Incheon,Midland's 인천발전본부 (KOMIPO's plant page; kepco_plant_location_dates.csv).,https://cleansys.or.kr/statAnnual.do,2026-12-03
+170030,한국중부발전㈜보령발전본부,Korea Midland Power,Boryeong,Boryeong,Midland's 보령발전본부; one facility for its coal steam units and its combined-cycle block.,https://cleansys.or.kr/statAnnual.do,2026-12-03
+170050,한국중부발전㈜서천화력발전처,Korea Midland Power,,,The old Seocheon plant (reports 2015-2017); the plant tables' Seocheon is Shin-Seocheon (170070).,https://cleansys.or.kr/statAnnual.do,2026-12-03
+170070,한국중부발전㈜신서천발전본부,Korea Midland Power,Seocheon,Seocheon,Shin-Seocheon; the plant tables call it Seocheon (EPSIS 신서천#1; kepco_plant_location_dates.csv).,https://cleansys.or.kr/statAnnual.do,2026-12-03
+170116,한국중부발전㈜ 서울발전본부 원주그린열병합발전소,Korea Midland Power,,,Wonju Green CHP; not one of the plants in the plant tables.,https://cleansys.or.kr/statAnnual.do,2026-12-03
+170301,한국중부발전㈜세종발전본부,Korea Midland Power,Sejong,Sejong,Midland's 세종발전본부 (EPSIS 세종천연가스; kepco_plant_location_dates.csv).,https://cleansys.or.kr/statAnnual.do,2026-12-03
+170740,한국중부발전㈜신보령발전본부,Korea Midland Power,Shin-Boryeong,Shin-Boryeong,Midland's 신보령발전본부 (EPSIS 신보령#1-2; kepco_plant_location_dates.csv).,https://cleansys.or.kr/statAnnual.do,2026-12-03
+110005,한국남동발전㈜ 여수발전본부,Korea South-East Power,Yeosu,Yeosu,South-East's plant 여수 (scrape/southeast_power/scraper.py PLANT_CODES); Yeosu address.,https://cleansys.or.kr/statAnnual.do,2026-12-03
+130403,한국남동발전㈜삼천포발전본부,Korea South-East Power,Samcheonpo,Samcheonpo,South-East's plant 삼천포 (scrape/southeast_power/scraper.py PLANT_CODES).,https://cleansys.or.kr/statAnnual.do,2026-12-03
+150064,한국남동발전㈜분당발전본부,Korea South-East Power,Bundang,Bundang,South-East's plant 분당 (scrape/southeast_power/scraper.py PLANT_CODES).,https://cleansys.or.kr/statAnnual.do,2026-12-03
+150102,한국남동발전㈜ 영흥발전본부,Korea South-East Power,Yeongheung,Yeongheung,South-East's plant 영흥 (scrape/southeast_power/scraper.py PLANT_CODES).,https://cleansys.or.kr/statAnnual.do,2026-12-03
+170091,한국남동발전㈜ 영동에코발전본부,Korea South-East Power,Yeongdong,Yeongdong,South-East's plant 영동 (scrape/southeast_power/scraper.py PLANT_CODES).,https://cleansys.or.kr/statAnnual.do,2026-12-03
+114002,한국남부발전㈜남제주빛드림본부,Korea Southern Power,Namjeju Combined,Namjeju,One facility for both of the Southern report's 남제주빛드림본부 boundaries (복합 and 기력); compared as one unit.,https://cleansys.or.kr/statAnnual.do,2026-12-03
+114002,한국남부발전㈜남제주빛드림본부,Korea Southern Power,Namjeju Steam,Namjeju,One facility for both of the Southern report's 남제주빛드림본부 boundaries (복합 and 기력); compared as one unit.,https://cleansys.or.kr/statAnnual.do,2026-12-03
+114010,한국남부발전㈜ 남제주발전본부 한림발전소,Korea Southern Power,Hallim,Hallim,Same facility name as the Southern report's 한국남부발전㈜남제주발전본부한림발전소.,https://cleansys.or.kr/statAnnual.do,2026-12-03
+130209,한국남부발전㈜부산빛드림본부,Korea Southern Power,Busan,Busan,The Southern report's 한국남부발전㈜부산빛드림본부 (clean/southern_power/cleaner.py SITE_RULES).,https://cleansys.or.kr/statAnnual.do,2026-12-03
+130401,한국남부발전㈜ 하동빛드림본부,Korea Southern Power,Hadong,Hadong,The Southern report's 한국남부발전㈜하동빛드림본부 (clean/southern_power/cleaner.py SITE_RULES).,https://cleansys.or.kr/statAnnual.do,2026-12-03
+130566,한국남부발전㈜ 안동빛드림본부,Korea Southern Power,Andong,Andong,The Southern report's 한국남부발전㈜안동빛드림본부 (clean/southern_power/cleaner.py SITE_RULES).,https://cleansys.or.kr/statAnnual.do,2026-12-03
+150048,한국남부발전㈜ 신인천빛드림본부,Korea Southern Power,Shin-Incheon,Shin-Incheon,The Southern report's 한국남부발전㈜신인천빛드림본부 (clean/southern_power/cleaner.py SITE_RULES).,https://cleansys.or.kr/statAnnual.do,2026-12-03
+170110,한국남부발전㈜ 영월빛드림본부,Korea Southern Power,Yeongwol,Yeongwol,The Southern report's 한국남부발전㈜영월빛드림본부 (clean/southern_power/cleaner.py SITE_RULES).,https://cleansys.or.kr/statAnnual.do,2026-12-03
+170118,한국남부발전㈜ 삼척발전본부,Korea Southern Power,Samcheok,Samcheok,The Southern report's 한국남부발전㈜삼척빛드림본부 (clean/southern_power/cleaner.py SITE_RULES).,https://cleansys.or.kr/statAnnual.do,2026-12-03
+170916,한국남부발전㈜신세종빛드림건설본부,Korea Southern Power,Shinsejong,Shinsejong,The Southern report's 한국남부발전㈜신세종빛드림본부; CleanSYS reports it from 2024 under its construction office's name.,https://cleansys.or.kr/statAnnual.do,2026-12-03
+113116,한국서부발전㈜ 군산발전본부,Korea Western Power,Gunsan,Gunsan,The Western report's plant 군산 (clean/western_power/cleaner.py).,https://cleansys.or.kr/statAnnual.do,2026-12-03
+150049,한국서부발전㈜ 서인천발전본부,Korea Western Power,Seoincheon,Seoincheon,The Western report's plant 서인천 (clean/western_power/cleaner.py).,https://cleansys.or.kr/statAnnual.do,2026-12-03
+150110,한국서부발전㈜평택발전본부,Korea Western Power,Pyeongtaek,Pyeongtaek,The Western report's plant 평택 (clean/western_power/cleaner.py).,https://cleansys.or.kr/statAnnual.do,2026-12-03
+150611,한국서부발전㈜ 평택건설처,Korea Western Power,Pyeongtaek,Pyeongtaek,Pyeongtaek's construction office (reports 2015 only); same address as 150110; compared with Pyeongtaek as one unit.,https://cleansys.or.kr/statAnnual.do,2026-12-03
+150858,한국서부발전(주) 김포발전본부,Korea Western Power,Gimpo,Gimpo,The Western report's plant 김포 (clean/western_power/cleaner.py); CleanSYS reports it from 2024.,https://cleansys.or.kr/statAnnual.do,2026-12-03
+170056,한국서부발전㈜ 태안발전본부,Korea Western Power,Taean,Taean,The Western report's plant 태안 (clean/western_power/cleaner.py).,https://cleansys.or.kr/statAnnual.do,2026-12-03

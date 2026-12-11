@@ -1,0 +1,16 @@
+# Generated or fetched: disposable, never tracked. Anchored to the top, so the package's own
+# data/ folder (the factor table) stays tracked.
+/data/
+/results/
+# Credentials (template: .env.example).
+.env
+/.venv/
+# Python and tool caches.
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.ruff_cache/
+dist/
+.Rhistory
+.RData
+.DS_Store

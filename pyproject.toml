@@ -1,0 +1,67 @@
+[build-system]
+requires = ["flit_core >=3.2,<4"]
+build-backend = "flit_core.buildapi"
+
+[project]
+name = "nzk-emissions-kepco"
+dynamic = ["version"]
+description = "KEPCO's measured power-plant emission factors by fuel and technology, a plug-in for nzk-emissions"
+authors = [
+  { name = "Yehyun Hong" },
+]
+license = { file = "LICENSE" }
+readme = "README.md"
+classifiers = [
+    "Programming Language :: Python :: 3",
+    "License :: OSI Approved :: MIT License",
+]
+requires-python = ">=3.11"
+# What the pipeline imports. nzk-emissions reads only the packaged factor table, so
+# installing the plug-in next to it adds nothing it does not already have.
+dependencies = [
+    "pandas==3.0.3",
+    "numpy==2.4.6",
+    "requests==2.34.2",
+    "openpyxl==3.1.5",
+    "python-dotenv==1.2.2",
+    "pypdf==6.14.2",
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest==8.4.2",
+    "ruff==0.14.4",
+]
+# The CAPSS shares of the factor check and the EPSIS check read CAPSS with nzk-emissions's
+# reader and factor groups. Install nzk-emissions first; it is not on PyPI.
+model = [
+    "nzk-emissions",
+]
+
+[tool.flit.module]
+name = "nzk_emissions_kepco"
+
+[tool.flit.sdist]
+include = [
+    "src/nzk_emissions_kepco/data/*.csv",
+    "src/nzk_emissions_kepco/reference/*.csv",
+    "src/nzk_emissions_kepco/reference/*.json",
+]
+
+[tool.ruff]
+line-length = 99
+src = ["src"]
+include = ["pyproject.toml", "src/**/*.py", "tests/**/*.py"]
+
+[tool.ruff.lint]
+extend-select = ["I"]
+
+[tool.ruff.lint.isort]
+known-first-party = ["nzk_emissions_kepco"]
+force-sort-within-sections = true
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["src"]
+# List every skip with its reason: tests that need the workspace's data skip without it.
+addopts = "-ra"
