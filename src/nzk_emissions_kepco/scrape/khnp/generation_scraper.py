@@ -1,6 +1,6 @@
 """Scrape KHNP's rolling daily generation/transmission records.
 
-Reads: the data.go.kr KHNP generation API (DATA_GO_KR_API_KEY from .env); the rows already
+Reads: the data.go.kr KHNP generation API (DATA_GO_KR_API_KEY from .env) and the rows already
   collected in data/raw/kepco/khnp/khnp_daily_generation.csv.
 Writes: data/raw/kepco/khnp/khnp_daily_generation.xml, .csv, .metadata.json and one
   .source.<year>.csv snapshot per year.

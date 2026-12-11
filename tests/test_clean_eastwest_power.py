@@ -132,7 +132,7 @@ def _dangjin(date: str, nox: str | None, sox: str | None, dust: str | None) -> d
 
 
 def test_withheld_year_keeps_generation_and_leaves_pollutants_missing() -> None:
-    # Dangjin 9 as published: December 2023 reads normally; January 2024 carries its
+    # Dangjin 9 as published: December 2023 reads normally, but January 2024 carries its
     # pollutants in the wrong columns (NOx 0.90 t beside dust 37.66 t).
     raw = pd.DataFrame(
         [

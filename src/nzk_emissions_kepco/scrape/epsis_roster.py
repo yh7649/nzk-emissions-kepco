@@ -37,7 +37,7 @@ GENERATORS_URL = "https://epsis.kpx.or.kr/epsisnew/selectEkpoBcr.ajax"
 GENERATORS_PAGE = "https://epsis.kpx.or.kr/epsisnew/selectEkpoBcrGrid.do?menuId=020901"
 FIRST_YEAR = 2012
 DEFAULT_RAW_DIR = KEPCO_RAW_DIR / "epsis_roster"
-# The energy-source codes of 발전기별 발전설비 (its 발전원 filter); one request each, so that
+# The energy-source codes of 발전기별 발전설비 (its 발전원 filter). Each gets one request, so that
 # solar (about 190,000 rows, 150 MB) sits in a file of its own.
 ENERGY_SOURCES = {
     "01": "가스",

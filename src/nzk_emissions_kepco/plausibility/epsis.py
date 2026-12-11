@@ -1,9 +1,9 @@
 """Check KEPCO EFs using observed EPSIS generation against CAPSS emissions.
 
 Reads: the EPSIS generation page (data/raw/kepco/epsis/epsis_energy_source_generation.html,
-  downloaded if missing or with --refresh); KEPCO's factors
+  downloaded if missing or with --refresh), KEPCO's factors
   (kepco_annual_ef_distribution_long_by_fuel_technology.csv in
-  data/processed/kepco/emission_factors/); CAPSS 2021
+  data/processed/kepco/emission_factors/) and CAPSS 2021
   (data/raw/capss/capss_2021_sigungu_source_fuel.xlsx), read with nzk-emissions.
 Writes: data/processed/epsis/, results/tables/epsis/ and results/diagnostics/epsis/.
 Decisions: none.

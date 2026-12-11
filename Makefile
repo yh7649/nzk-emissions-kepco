@@ -59,13 +59,13 @@ factors-check:  ## Fail if the packaged factor table differs from KEPCO's factor
 factors-refresh:  ## Write the factor table refreshed from KEPCO's factors to results/ for review
 	$(PYTHON) -m nzk_emissions_kepco.factors.refresh
 
-stacks:  ## Rebuild the coal stack tables from the CREA 2021 report; fail if they differ from the packaged ones
+stacks:  ## Rebuild the coal stack tables from the CREA 2021 report, and fail if they differ from the packaged ones
 	$(PYTHON) -m nzk_emissions_kepco.scrape.stack_properties --check
 
 roster-fetch:  ## Download EPSIS's generator lists, the public plant roster (no key)
 	$(PYTHON) -m nzk_emissions_kepco.scrape.epsis_roster
 
-roster:  ## Build the public plant roster; fail if a plant's opening date differs from EPSIS's
+roster:  ## Build the public plant roster, and fail if a plant's opening date differs from EPSIS's
 	$(PYTHON) -m nzk_emissions_kepco.clean.plant_roster
 
 r-install:  ## Install the pinned R packages the analyses use

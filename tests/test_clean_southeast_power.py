@@ -210,7 +210,7 @@ def test_nonoperating_days_are_left_out_of_every_pollutant() -> None:
     result = cleaner.clean_southeast_power(raw, generation_row("영흥", "3").assign(일자="202101"))
     excluded = cleaner.excluded_nonoperating_mass(raw)
 
-    # 29 operating days and one day without an oxygen reading count; the idle day does not.
+    # 29 operating days and one day without an oxygen reading count, but the idle day does not.
     assert result.loc[0, "nox"] == pytest.approx(gas_mass(10, 1000, 46, 30))
     assert result.loc[0, "sox"] == pytest.approx(gas_mass(1, 1000, 64, 30))
     assert result.loc[0, "dust_tsp"] == pytest.approx(1 * 1000 / 1_000_000 * 288 * 30)

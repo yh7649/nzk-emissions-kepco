@@ -1,10 +1,10 @@
 """Build subsidiary-level and combined unit-standardized, QC-checked KEPCO products.
 
-Reads: the four cleaned tables under data/interim/kepco/<company>/;
+Reads: the four cleaned tables under data/interim/kepco/<company>/,
   reference/kepco_plant_retirement_dates.csv and its evidence table.
 Writes: data/processed/kepco/subsidiaries/<company>_monthly_generation_emissions.csv and
-  subsidiary_coverage.csv; data/processed/kepco/kepco_monthly_generation_emissions.csv, its
-  _metadata.csv and README.md; the QC tables in results/diagnostics/kepco_subsidiaries/.
+  subsidiary_coverage.csv. Also data/processed/kepco/kepco_monthly_generation_emissions.csv with
+  its _metadata.csv and README.md, and the QC tables in results/diagnostics/kepco_subsidiaries/.
 Decisions: kepco-K13 (midland-not-in-panel).
 
 Each subsidiary is cleaned, unit-standardized and QC-checked for outliers

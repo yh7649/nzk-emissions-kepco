@@ -2,7 +2,7 @@
 
 Reads: data/raw/kepco/southern_power/southern_power_air_pollutant_emissions.csv,
   southern_power_daily_generation.csv, southern_power_hourly_generation.csv and
-  southern_power_annual_generation.csv; reference/kepco_plant_location_dates.csv and
+  southern_power_annual_generation.csv, plus reference/kepco_plant_location_dates.csv and
   kepco_plant_geography.csv.
 Writes: data/interim/kepco/southern_power/southern_power_monthly_generation_emissions.csv and
   southern_power_annual_generation_validation.csv.
@@ -111,7 +111,7 @@ SITE_RULES = {
     ),
 }
 # Combined-cycle blocks: gas turbines CG(2k-1) and CG(2k) feed steam turbine CSk, as the
-# source's own block labels say (hogigb 부산복합CC#k, 신인천복합2_CC#k; unit codes in
+# source's own block labels say (hogigb 부산복합CC#k, 신인천복합2_CC#k, with unit codes in
 # kepco_southern_power_generation_unit_codes.csv). Emissions units 1-8 are CG1-CG8.
 GAS_TURBINES_PER_BLOCK = {"Busan": 2, "Shin-Incheon": 2}
 COMBINED_CYCLE_GENERATION_PLANTS = {"부산복합": "Busan", "신인천복합": "Shin-Incheon"}
@@ -357,7 +357,7 @@ def make_join_key(plant_name: pd.Series, plant_number: pd.Series) -> pd.Series:
 
 
 def pollutant_data_pattern(data: pd.DataFrame) -> pd.Series:
-    """Describe which pollutant masses a row carries; missing values stay missing."""
+    """Describe which pollutant masses a row carries. Missing values stay missing."""
     reported = data[POLLUTANTS].notna()
     return reported.apply(lambda row: POLLUTANT_PATTERNS[tuple(row)], axis=1).astype("string")
 

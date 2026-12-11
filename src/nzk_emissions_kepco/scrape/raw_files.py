@@ -1,9 +1,10 @@
 """Record every KEPCO raw file: which its source can serve again, and which only we hold.
 
-Reads: data/raw/kepco/ (every file); reference/kepco_raw_files.csv (with --check or --fetch); with
-  --fetch, the mirror named by --from or KEPCO_RAW_URL, else the public kepco-raw-v1 release.
-Writes: results/diagnostics/kepco/kepco_raw_files.csv; with --fetch, the missing raw files into
-  data/raw/kepco/.
+Reads: data/raw/kepco/ (every file) and reference/kepco_raw_files.csv (with --check or --fetch).
+  With --fetch, it also reads the mirror named by --from or KEPCO_RAW_URL, else the public
+  kepco-raw-v1 release.
+Writes: results/diagnostics/kepco/kepco_raw_files.csv. With --fetch, it also writes the missing
+  raw files into data/raw/kepco/.
 Decisions: none.
 
 The latest copy of every raw file lives in the workspace (data/raw/kepco/, gitignored), under
@@ -285,7 +286,7 @@ def _download(location: str, asset: str, partial: Path) -> None:
 def fetch(record: pd.DataFrame, location: str, raw_dir: Path = RAW_DIR) -> list[str]:
     """Copy every missing mirrored file from ``location`` and check its SHA-256.
 
-    Returns one note per file that was fetched, differs, or has to be had elsewhere; raises
+    Returns one note per file that was fetched, differs, or has to be had elsewhere. Raises
     if a fetched file does not match its record.
     """
     notes: list[str] = []

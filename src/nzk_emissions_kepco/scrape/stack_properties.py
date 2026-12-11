@@ -1,7 +1,7 @@
 """Build the coal stack-properties reference crosswalk from CREA Appendix 2.
 
-Reads: data/raw/kepco/crea/HIA_South-Korea_April-2021.pdf (downloaded from CREA if missing);
-  reference/kepco_stack_properties_official_evidence.csv; with --check,
+Reads: data/raw/kepco/crea/HIA_South-Korea_April-2021.pdf (downloaded from CREA if missing) and
+  reference/kepco_stack_properties_official_evidence.csv. With --check, it also reads
   reference/kepco_stack_properties.csv and kepco_stack_unit_map.csv.
 Writes: results/diagnostics/kepco/stack_properties/kepco_stack_properties.csv and
   kepco_stack_unit_map.csv.
@@ -43,8 +43,8 @@ DEFAULT_SOURCE_PDF = KEPCO_RAW_DIR / "crea" / "HIA_South-Korea_April-2021.pdf"
 DEFAULT_OUTPUT_DIR = RESULTS_DIAGNOSTICS_DIR / "kepco" / "stack_properties"
 # Median distance from the appendix's stack coordinates to the plant's coordinates in
 # kepco_plant_location_dates.csv, where it exceeds 5 km (the others are within 1 km). The
-# appendix itself prints these values; tests/test_scrape_stack_properties.py checks the list
-# against the tables.
+# appendix itself prints these values, and tests/test_scrape_stack_properties.py checks the
+# list against the tables.
 COORDINATE_OFFSETS_KM = {
     "Taean": "100 km",
     "Seocheon": "101 km",

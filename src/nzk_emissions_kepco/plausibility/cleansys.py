@@ -1,7 +1,7 @@
 """Compare the panel's annual plant totals with CleanSYS's annual stack emissions.
 
-Reads: data/processed/kepco/kepco_monthly_generation_emissions.csv (make panel);
-  data/raw/kepco/cleansys/cleansys_annual_*.json (make cleansys);
+Reads: data/processed/kepco/kepco_monthly_generation_emissions.csv (make panel),
+  data/raw/kepco/cleansys/cleansys_annual_*.json (make cleansys) and
   reference/kepco_cleansys_facilities.csv.
 Writes: results/tables/kepco/cleansys/cleansys_annual_comparison.csv.
 Decisions: none.
@@ -117,7 +117,7 @@ def _join(values: pd.Series) -> str:
 
 
 def cleansys_long(annual: pd.DataFrame, facilities: pd.DataFrame) -> pd.DataFrame:
-    """CleanSYS by comparison unit, year and pollutant; facilities outside the panel by name."""
+    """CleanSYS by comparison unit, year and pollutant. Facilities outside the panel go by name."""
     units = facilities.drop_duplicates("fact_code").set_index("fact_code")["comparison_unit"]
     frame = annual.assign(comparison_unit=annual["fact_code"].map(units))
     unmapped = frame["comparison_unit"].isna()

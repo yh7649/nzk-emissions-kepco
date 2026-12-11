@@ -1,6 +1,6 @@
 """Reproducible external plausibility check for KEPCO emission factors.
 
-Reads: data/processed/kepco/kepco_monthly_generation_emissions.csv; reference/literature_*.csv.
+Reads: data/processed/kepco/kepco_monthly_generation_emissions.csv and reference/literature_*.csv.
 Writes: results/tables/kepco/emission_factor_plausibility/ (comparison tables) and
   results/figures/kepco/emission_factor_plausibility/ (SVG and PNG figures).
 Decisions: none.

@@ -406,7 +406,7 @@ aggregate_ef <- function(data, group_vars, pollutant, min_coverage_pct = 0.5) {
   # Compare surviving (non-excluded) generation to full-fleet generation for
   # the same group-date. When the QC filter removes most of a fuel type's
   # or plant's high-output units, the aggregate EF is no longer representative
-  # of the fleet; drop such months rather than let a biased, tiny-sample
+  # of the fleet, so drop such months rather than let a biased, tiny-sample
   # average pollute the trend line.
   all_gen_rows <- data$energy_generated_mwh > 0 & !is.na(data$energy_generated_mwh)
   total_gen <- aggregate(

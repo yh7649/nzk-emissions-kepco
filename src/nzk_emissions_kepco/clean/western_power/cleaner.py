@@ -1,6 +1,6 @@
 """Clean Korea Western Power monthly generation and air pollutant data.
 
-Reads: data/raw/kepco/western_power/western_power_air_pollutants_generation.csv;
+Reads: data/raw/kepco/western_power/western_power_air_pollutants_generation.csv,
   reference/kepco_plant_location_dates.csv and kepco_plant_geography.csv.
 Writes: data/interim/kepco/western_power/western_power_monthly_generation_emissions.csv.
 Decisions: none.
@@ -88,7 +88,7 @@ def classify_observation_level(plant_name: str, unit_name: str) -> str:
 
 
 def pollutant_data_pattern(source: pd.DataFrame) -> pd.Series:
-    """Describe reported pollutant fields; source blanks remain missing."""
+    """Describe reported pollutant fields. Source blanks remain missing."""
     reported = source[["NOx", "SOx", "먼지(TSP)"]].notna()
     labels = {
         (True, True, True): "nox_sox_dust",

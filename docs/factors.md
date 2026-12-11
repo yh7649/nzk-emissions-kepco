@@ -53,7 +53,7 @@ inventory. [`dataset.md`](dataset.md) describes the panel's columns, and
 | Coal stack tables from CREA 2021 | `stacks` | `scrape/stack_properties.py` | `results/diagnostics/kepco/stack_properties/` |
 | Factor table matches the KEPCO table | `factors-check`, `factors-refresh` | `factors/refresh.py` | `results/diagnostics/factors/` |
 | Record the raw files | `raw-files` | `scrape/raw_files.py` | `results/diagnostics/kepco/` |
-| R packages, R tests | `r-install`, `test-r` | `r/` | — |
+| R packages, R tests | `r-install`, `test-r` | `r/` | none |
 | *Research:* literature plausibility check | `plausibility` | `plausibility/` | `results/tables/kepco/emission_factor_plausibility/` |
 | *Research:* EPSIS × KEPCO vs CAPSS | `epsis` | `plausibility/epsis.py` | `results/tables/epsis/` |
 | *Research:* unit map | `map-units` | `r/map_kepco_units.R` | `results/figures/kepco/` |
@@ -533,7 +533,7 @@ All are under `src/nzk_emissions_kepco/reference/`, and its `README.md` lists th
     | Dangjin | 0.68 | 0.70 | 0.69 |
     | Donghae | 0.51 | 0.60 | 0.56 |
     | Ilsan (gas) | 0.68 | – | – |
-    | Ulsan (gas; 54 unit-months with generation read zero) | 0.18 | – | – |
+    | Ulsan (gas, 54 unit-months with generation read zero) | 0.18 | – | – |
     | East-West, its four facilities | 0.59 | 0.67 | 0.66 |
 
     In 2023 and 2025 the same totals are 0.98-1.00. The shortfall is not a few missing months.
@@ -581,7 +581,7 @@ All are under `src/nzk_emissions_kepco/reference/`, and its `README.md` lists th
 
   | Source | URL | Fetched | SHA-256 |
   |---|---|---|---|
-  | CleanSYS annual emissions, East-West's five facilities, 2015-2025 (kg/yr; POST `s_year=2015`, `e_year=2025`, `selectComp=동서발전`) | <https://cleansys.or.kr/selectAnnualResult.do> (page <https://cleansys.or.kr/statAnnual.do>) | 2026-11-12 | `d08cf58a3801af755d0742e4a17d54ff5dbd50b70a8cd80fd235702ec3991a39` |
+  | CleanSYS annual emissions, East-West's five facilities, 2015-2025 (kg/yr, by POST with `s_year=2015`, `e_year=2025`, `selectComp=동서발전`) | <https://cleansys.or.kr/selectAnnualResult.do> (page <https://cleansys.or.kr/statAnnual.do>) | 2026-11-12 | `d08cf58a3801af755d0742e4a17d54ff5dbd50b70a8cd80fd235702ec3991a39` |
   | data.go.kr 15099768, the replacement file (`…_20251201`, modified 2026-08-10, `atchFileId` `FILE_000000003702594`, CP949 CSV) | <https://www.data.go.kr/data/15099768/fileData.do> | 2026-11-12 | `c48c51f650be9ef4a8cd1f3bd6b83bd1052ddcd9e79f52f65c4bba840af98492` |
 - **Literature (research).** `make plausibility` compares the factors with the Korean and East
   Asian benchmarks in `src/nzk_emissions_kepco/reference/literature_*.csv`.

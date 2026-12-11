@@ -1,7 +1,7 @@
 """Download CleanSYS's annual stack emissions for the plants of the five generation companies.
 
 Reads: CleanSYS's annual emissions query (statAnnual.do, then selectAnnualResult.do), one
-  request per company; CLEANSYS_CA_BUNDLE from .env (optional).
+  request per company, and CLEANSYS_CA_BUNDLE from .env (optional).
 Writes: data/raw/kepco/cleansys/cleansys_annual_<company>_<start>_<end>.json, each response
   as served, for plausibility/cleansys.py.
 Decisions: none.
@@ -100,7 +100,7 @@ def open_session(verify: bool | str) -> requests.Session:
 
 
 def fetch(session: requests.Session, company: str, start: int, end: int) -> bytes:
-    """One company's annual emissions, as served; raises unless the server answered the query."""
+    """One company's annual emissions, as served. Raises unless the server answered the query."""
     parameters = query_parameters(company, start, end)
     reply = session.post(
         QUERY_URL,

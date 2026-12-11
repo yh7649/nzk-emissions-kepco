@@ -344,7 +344,7 @@ def build_khnp_generation(generation_path: Path) -> pd.DataFrame:
     source["date"] = (
         pd.to_datetime(source["tradeDt"], format="%Y%m%d").dt.to_period("M").dt.start_time
     )
-    # The qt_* fields are hourly energy in kWh; sum them and convert to MWh.
+    # The qt_* fields are hourly energy in kWh. Sum them and convert to MWh.
     source["daily_mwh"] = (
         source[hour_columns].apply(pd.to_numeric, errors="coerce").sum(axis=1, min_count=1) / 1000
     )

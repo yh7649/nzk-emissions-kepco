@@ -1,9 +1,10 @@
 """Check or refresh the KEPCO rows of the factor table.
 
-Reads: data/uncalibrated_power_factors.csv (packaged); KEPCO's factors from
-  r/kepco_monthly_analysis.R (kepco_annual_ef_distribution_long_by_fuel_technology.csv in
-  data/processed/kepco/emission_factors/); reference/kepco_capss_pm_size_ratios.csv; CAPSS 2021
-  (data/raw/capss/capss_2021_sigungu_source_fuel.xlsx), read with nzk-emissions, and
+Reads: data/uncalibrated_power_factors.csv (packaged), reference/kepco_capss_pm_size_ratios.csv
+  and KEPCO's factors from r/kepco_monthly_analysis.R
+  (kepco_annual_ef_distribution_long_by_fuel_technology.csv in
+  data/processed/kepco/emission_factors/). It also reads CAPSS 2021
+  (data/raw/capss/capss_2021_sigungu_source_fuel.xlsx) with nzk-emissions, and
   nzk-emissions's gcam_kaist_ef_group_capss_rules.csv for the BC fractions.
 Writes: results/diagnostics/factors/uncalibrated_power_factors.csv (nothing with --check).
 Decisions: K3, K4, K6 (nzk-emissions decisions).
@@ -186,7 +187,7 @@ def refresh(
     """The factor table with KEPCO's factors and bases filled in, and every change made.
 
     ``bc_fractions`` (CAPSS BC/PM2.5 per group) turns on BC (K6): each PM2.5 row of a group with
-    a fraction gets a BC row, added if missing; without it, existing BC rows are reported
+    a fraction gets a BC row, added if missing. Without it, existing BC rows are reported
     unrefreshed.
     """
     uncalibrated = uncalibrated.copy()

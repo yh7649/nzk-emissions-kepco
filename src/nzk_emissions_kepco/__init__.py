@@ -1,6 +1,6 @@
 """KEPCO plant pipeline: the generation companies' monthly reports to measured factors.
 
-Reads: nothing on import; ``factor_table_path()`` points at data/uncalibrated_power_factors.csv.
+Reads: nothing on import. ``factor_table_path()`` points at data/uncalibrated_power_factors.csv.
 Writes: nothing.
 Decisions: none.
 

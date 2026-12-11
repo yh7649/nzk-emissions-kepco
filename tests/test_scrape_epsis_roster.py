@@ -5,7 +5,7 @@ from pathlib import Path
 from nzk_emissions_kepco.scrape import epsis_roster as epsis
 
 # Two rows of 발전기 세부내역 for 2021 as served (fetched 2026-12-03), shortened to the fields
-# the parser needs; the second row sets only the variables that change.
+# the parser needs. The second row sets only the variables that change.
 DETAILS_2021 = """
 \tc1 = "기력";
 \tc2 = "남제주#1";

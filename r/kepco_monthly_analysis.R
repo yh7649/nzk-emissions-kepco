@@ -4,8 +4,8 @@
 #   (make panel).
 # Writes: data/processed/kepco/emission_factors/ (the factors per fuel, technology and year,
 #   read by make factors-check), results/tables/kepco/, results/figures/,
-#   results/objects/kepco/, results/models/kepco/; the editable workbook through
-#   factors/handoff_workbook.py.
+#   results/objects/kepco/, results/models/kepco/ and the editable workbook (through
+#   factors/handoff_workbook.py).
 # Decisions: none.
 #
 # `make factors` runs it from the repository root, and you can also work
@@ -901,7 +901,7 @@ for (i in seq_len(nrow(pollutants))) {
 # ---- Delete superseded fuel type x technology overlay figures ----------------
 
 # A prior version overlaid every fuel type's technology cohorts (faint lines)
-# on one combined fuel-level chart; it was too visually noisy across six fuel
+# on one combined fuel-level chart. It was too visually noisy across six fuel
 # types at once. Superseded by the one-figure-per-fuel-type breakdown below.
 superseded_fuel_technology_figures <- file.path(
   figures_dir, "kepco", "fuel_type_averages", "ma6",
@@ -1547,7 +1547,7 @@ save_figure(
 
 # Full-calendar-year EF estimates by observed fuel-technology class. The annual
 # emission factor tables intentionally keep only fuel-technology classes with
-# measured data; they do not complete a rectangular fuel-by-technology matrix.
+# measured data. They do not complete a rectangular fuel-by-technology matrix.
 summarize_ef_distribution <- function(x) {
   x <- x[!is.na(x)]
   if (length(x) == 0) {

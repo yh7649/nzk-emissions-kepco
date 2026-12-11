@@ -33,7 +33,7 @@ dev = [
     "ruff==0.14.4",
 ]
 # The CAPSS shares of the factor check and the EPSIS check read CAPSS with nzk-emissions's
-# reader and factor groups. Install nzk-emissions first; it is not on PyPI.
+# reader and factor groups. Install nzk-emissions first. It is not on PyPI.
 model = [
     "nzk-emissions",
 ]

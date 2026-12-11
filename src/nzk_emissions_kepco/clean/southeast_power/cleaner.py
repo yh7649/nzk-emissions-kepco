@@ -1,7 +1,7 @@
 """Clean Korea South-East Power daily air pollutant measurements.
 
 Reads: data/raw/kepco/southeast_power/southeast_power_daily_air_pollutant_emissions.csv and
-  southeast_power_monthly_generation.csv; reference/kepco_plant_location_dates.csv and
+  southeast_power_monthly_generation.csv, plus reference/kepco_plant_location_dates.csv and
   kepco_plant_geography.csv.
 Writes: data/interim/kepco/southeast_power/southeast_power_monthly_derived_emissions.csv and
   southeast_power_nonoperating_days_excluded.csv.
@@ -100,7 +100,7 @@ DERIVATION_NOTE = (
 PARTIAL_MONTH_BASIS = "derived_pollutants_cover_part_of_month"
 IDLE_MONTH_BASIS = "stack_not_operating_all_month"
 CONCENTRATION_COLUMNS = {"nox": "NOX", "sox": "SOX", "dust_tsp": "먼지"}
-# Bundang's gas turbines share two steam turbines without stacks; the pairing is not
+# Bundang's gas turbines share two steam turbines without stacks. The pairing is not
 # documented, so its stacks and all ten generators are matched at plant level.
 PLANT_LEVEL_PLANTS = {"분당"}
 PLANT_LEVEL_UNIT = "all"
@@ -217,7 +217,7 @@ def build_daily_derived_mass(source: pd.DataFrame) -> pd.DataFrame:
     mass = unfiltered_daily_mass(source)
     idle = nonoperating_days(source)
     for pollutant, column in CONCENTRATION_COLUMNS.items():
-        # An idle stack emits nothing; a pollutant it does not measure stays missing.
+        # An idle stack emits nothing, but a pollutant it does not measure stays missing.
         measured = pd.to_numeric(source[column], errors="coerce").notna()
         mass[pollutant] = mass[pollutant].mask(idle & measured, 0.0).where(~idle | measured)
     daily = pd.DataFrame(
@@ -340,7 +340,7 @@ def clean_generation(generation_raw: pd.DataFrame) -> pd.DataFrame:
     unknown = sorted(source.loc[source["fuel_type"].isna(), "발전원"].dropna().unique())
     if unknown:
         raise ValueError(f"Unknown South-East Power generation energy types: {unknown}")
-    # Plant-level rows (Bundang) sum their gas and steam turbines; every other unit is
+    # Plant-level rows (Bundang) sum their gas and steam turbines. Every other unit is
     # one generator, so the sums leave it unchanged.
     keys = ["date", "사업소", "generation_unit"]
     if source.groupby(keys)["fuel_type"].nunique().gt(1).any():

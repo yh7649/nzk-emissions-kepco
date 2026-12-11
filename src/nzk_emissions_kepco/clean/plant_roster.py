@@ -3,7 +3,7 @@
 Reads: data/raw/kepco/epsis_roster/epsis_generator_details_<year>.js (every year), the
   latest data/raw/kepco/epsis_roster/epsis_generators_<date>/ snapshot, and
   reference/kepco_plant_location_dates.csv.
-Writes: data/interim/kepco/plant_roster/epsis_units.csv and epsis_generators.csv;
+Writes: data/interim/kepco/plant_roster/epsis_units.csv, epsis_generators.csv and
   results/diagnostics/kepco/plant_opening_dates_check.csv.
 Decisions: none.
 
@@ -92,7 +92,7 @@ def _full_year(text: str) -> int:
 
 
 def commissioned_month(value: str) -> str:
-    """EPSIS's 준공 as YYYY-MM, or YYYY when it gives no month; empty when unreadable."""
+    """EPSIS's 준공 as YYYY-MM, or YYYY when it gives no month. Empty when unreadable."""
     text = _QUOTES.sub("", str(value)).strip()
     if re.fullmatch(r"\d{6}", text):
         return f"{text[:4]}-{text[4:]}"

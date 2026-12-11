@@ -1,6 +1,6 @@
 """Clean Korea East-West Power monthly generation and air pollutant data.
 
-Reads: data/raw/kepco/eastwest_power/eastwest_power_air_pollutants_generation.csv;
+Reads: data/raw/kepco/eastwest_power/eastwest_power_air_pollutants_generation.csv,
   reference/kepco_plant_location_dates.csv and kepco_plant_geography.csv.
 Writes: data/interim/kepco/eastwest_power/eastwest_power_monthly_generation_emissions.csv and
   eastwest_power_pollutants_withheld.csv.
@@ -46,9 +46,10 @@ DEFAULT_WITHHELD_PATH = (
 # (published NOx is dust, SOx is NOx, dust is SOx), and the provider's replacement (2026-08-10,
 # the "_20251201" file of data.go.kr 15099768) moves them back. Even in the corrected columns,
 # 2024 is 0.51-0.70 of the annual CleanSYS mass that Korea Environment Corporation publishes for
-# the same plants (CleanSYS, cleansys.or.kr, 연간 배출량; Ulsan 0.18). In 2015-2023 and 2025 the
-# file matches CleanSYS to the tonne at Dangjin, Ulsan and Ilsan (Honam to 2021), and East-West's
-# total is 0.98-1.00 of it (Donghae's NOx and dust run short). Generation is not in question.
+# the same plants (CleanSYS, cleansys.or.kr, 연간 배출량), and Ulsan's is 0.18. In 2015-2023 and
+# 2025 the file matches CleanSYS to the tonne at Dangjin, Ulsan and Ilsan (Honam to 2021), and
+# East-West's total is 0.98-1.00 of it (Donghae's NOx and dust run short). Generation is not in
+# question.
 WITHHELD_POLLUTANT_YEARS = {
     2024: (
         "published 2024 mass is 0.18-0.70 of CleanSYS's annual TMS mass for the same plants "
@@ -88,7 +89,7 @@ def make_reporting_unit_id(plant_name: str, unit_number: int) -> str:
 
 
 def pollutant_data_pattern(source: pd.DataFrame) -> pd.Series:
-    """Describe reported pollutant fields; source blanks remain missing."""
+    """Describe reported pollutant fields. Source blanks remain missing."""
     reported = source[POLLUTANT_COLUMNS].notna()
     labels = {
         (True, True, True): "nox_sox_dust",
@@ -215,7 +216,7 @@ def clean_eastwest_power(raw: pd.DataFrame) -> pd.DataFrame:
     if unknown_plants:
         raise ValueError(f"Unknown East-West Power plant names: {unknown_plants}")
 
-    # Windows, statuses and the data pattern describe the source as published; then the
+    # Windows, statuses and the data pattern describe the source as published. Then the
     # withheld years lose their pollutant values and say so.
     reporting_start, reporting_window_basis = derive_reporting_windows(source)
     row_status, row_status_basis = assign_row_status(source)

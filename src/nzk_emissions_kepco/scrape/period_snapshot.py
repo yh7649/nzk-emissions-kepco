@@ -162,7 +162,7 @@ def save_period_snapshots(
     """Split a freshly fetched dataset into per-period snapshots plus a combined file.
 
     rows: the full dataset from this scrape attempt (every call is expected
-        to re-fetch the full available history; this function decides what
+        to re-fetch the full available history, and this function decides what
         is actually new relative to what is already on disk).
     date_column: column in `rows` used to assign each row to a period.
     date_format: an explicit strptime format (e.g. "%Y-%m-%d", "%Y%m") for
@@ -178,7 +178,7 @@ def save_period_snapshots(
     current_period_grace_days: a period ending within this many days of
         `today` is treated as still open. A content change there is reported
         as "extended" (new data still arriving as expected), not "revised".
-    today: override for the current date; defaults to the real today and
+    today: override for the current date. It defaults to the real today and
         only exists for deterministic tests.
     """
     output_dir.mkdir(parents=True, exist_ok=True)

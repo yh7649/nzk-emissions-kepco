@@ -1,7 +1,7 @@
 """Documented technology classification for KEPCO thermal reporting units.
 
-Reads: nothing (reference/kepco_technology_mapping.csv documents the same rules; a test checks they
-  agree).
+Reads: nothing (reference/kepco_technology_mapping.csv documents the same rules, and a test
+  checks they agree).
 Writes: nothing.
 Decisions: kepco-K11 (chp-stays-a-class).
 """

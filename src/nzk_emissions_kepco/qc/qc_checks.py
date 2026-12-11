@@ -1,9 +1,9 @@
 """QC-check processed KEPCO thermal subsidiary datasets for outliers.
 
 Reads: data/processed/kepco/subsidiaries/<company>_monthly_generation_emissions.csv.
-Writes: the checked subsidiary tables in place; results/diagnostics/kepco_subsidiaries/
+Writes: the checked subsidiary tables in place, and results/diagnostics/kepco_subsidiaries/
   <company>/qc/<company>_record_flags.csv, _issue_summary.csv, _unit_summary.csv, _missing_unit_months.csv,
-  _integrity_checks.csv and _yearly_summary.csv; with main,
+  _integrity_checks.csv and _yearly_summary.csv. With main, it also writes
   data/processed/kepco/kepco_monthly_generation_emissions.csv, its _metadata.csv and README.md.
 Decisions: kepco-S3 (qc-step-name), kepco-K14 (biomass-oil-sox-zeros-kept).
 

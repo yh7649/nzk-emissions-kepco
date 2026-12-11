@@ -93,7 +93,7 @@ def test_every_current_kepco_coal_plant_has_stack_reference_status() -> None:
     assert statuses[("Korea Midland Power", "Shin-Boryeong")] == {"unmatched"}
     assert statuses[("Korea South-East Power", "Yeongdong")] == {"unmatched"}
 
-    # Every coal row names its reporting unit; a blank would hide a company from the map.
+    # Every coal row names its reporting unit. A blank would hide a company from the map.
     # (A panel built before 2026-11-12 has Southern's blank: rebuild it with make panel.)
     blank = coal.loc[coal["reporting_unit_id"].eq(""), "plant_name"].unique()
     assert len(blank) == 0, (
@@ -119,7 +119,7 @@ def test_every_matched_stack_maps_to_a_reporting_unit() -> None:
 
 
 def test_far_off_crea_coordinates_are_the_ones_the_evidence_names() -> None:
-    """CREA's stack coordinates are kept as printed; those far from the plant are flagged."""
+    """CREA's stack coordinates are kept as printed, and those far from the plant are flagged."""
     reference, _, evidence = load_stack_reference()
     plants = pd.read_csv(REFERENCE_DIR / "kepco_plant_location_dates.csv")
     matched = reference[reference["match_status"].eq("matched")].merge(
