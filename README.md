@@ -35,7 +35,7 @@ GCAM-KAIST write it, as 3.3% of CAPSS's PM2.5 (EMEP/EEA Guidebook 2023, 1.A.1 Ta
 Run this in the environment where nzk-emissions is installed.
 
 ```sh
-pip install git+https://github.com/yh7649/nzk-emissions-kepco.git@v1.0.0   # or `pip install -e .` from a checkout
+pip install git+https://github.com/yh7649/nzk-emissions-kepco.git@v1.0.1   # or `pip install -e .` from a checkout
 python -c "import nzk_emissions_kepco as k; print(k.factor_table_path())"
 ```
 
@@ -66,7 +66,7 @@ environment (its CAPSS reader and factor groups give the PM10, PM2.5 and BC shar
 2021 at `data/raw/capss/capss_2021_sigungu_source_fuel.xlsx`. Then run these.
 
 ```sh
-pip install -e '.[model]'      # after nzk-emissions (git+https://github.com/yh7649/nzk-emissions.git@v1.0.0)
+pip install -e '.[model]'      # after nzk-emissions (git+https://github.com/yh7649/nzk-emissions.git@v1.1.0)
 make factors-check             # fails if the packaged table differs from KEPCO's factors
 make factors-refresh           # writes the refreshed table to results/ for review
 ```

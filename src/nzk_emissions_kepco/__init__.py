@@ -29,7 +29,7 @@ from importlib.resources.abc import Traversable
 import os
 from pathlib import Path
 
-__version__ = "1.0.0"
+__version__ = "1.0.1"
 
 # The interface with nzk-emissions: the factor table and its columns, which must be exactly
 # nzk-emissions's UNCALIBRATED_COLUMNS (its factors/tables.py).
